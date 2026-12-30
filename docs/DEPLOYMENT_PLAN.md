@@ -1,6 +1,6 @@
 # NoBrainQuiz — deployment setup plan
 
-Status: planning only. Do not initialize a Git repository, create Railway services, or deploy until implementation begins.
+Status: implementation in progress. The public GitHub repository exists at https://github.com/archie-pro/NoBrainQuiz. The owner connected Railway to it; the first build failed before application files existed. Inspect the existing Railway project and service settings before creating or connecting more services.
 
 ## Goal and starting cost
 
@@ -45,6 +45,8 @@ NoBrainQuiz/
 The root will have no application package.json. Shared code can be introduced later if useful; at that point revisit build contexts and Railway root settings.
 
 ## Local development and CI
+
+GitHub `main` is protected: changes require pull requests (including for admins), with zero required approvals for this single-owner learning project. Squash is the only enabled merge method.
 
 1. Install frontend and backend dependencies separately with npm ci.
 2. Run the Vite dev server and Express API on separate ports. Use a Vite development proxy for /api or configure a local API base URL.
