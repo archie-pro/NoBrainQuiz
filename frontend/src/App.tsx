@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { healthUrl } from "./config";
 import styles from "./App.module.css";
 
 type ConnectionStatus = "loading" | "connected" | "unavailable";
@@ -7,9 +8,6 @@ type ConnectionStatus = "loading" | "connected" | "unavailable";
 type HealthResponse = {
   status: string;
 };
-
-const apiOrigin = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
-const healthUrl = `${apiOrigin}/api/health`;
 
 function App() {
   const [status, setStatus] = useState<ConnectionStatus>("loading");

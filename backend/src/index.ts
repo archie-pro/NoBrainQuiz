@@ -2,7 +2,26 @@ import cors from "cors";
 import express from "express";
 
 const app = express();
-const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:5173";
+const webOrigin = process.env.WEB_ORIGIN;
+
+if (!webOrigin) {
+  throw new Error("WEB_ORIGIN must be set to the frontend origin");
+}
+
+let parsedWebOrigin: URL;
+
+try {
+  parsedWebOrigin = new URL(webOrigin);
+} catch {
+  throw new Error("WEB_ORIGIN must be a valid HTTP(S) origin");
+}
+
+if (
+  !["http:", "https:"].includes(parsedWebOrigin.protocol) ||
+  parsedWebOrigin.origin !== webOrigin
+) {
+  throw new Error("WEB_ORIGIN must be an HTTP(S) origin without a path or trailing slash");
+}
 
 app.use(
   cors({

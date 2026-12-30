@@ -7,7 +7,7 @@
     "node": ">=26 <27"
   },
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "node --env-file=.env.development --watch --import tsx src/index.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "start": "node dist/index.js"

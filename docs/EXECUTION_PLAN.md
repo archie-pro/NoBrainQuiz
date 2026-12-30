@@ -32,7 +32,7 @@ The first release is one GitHub monorepo with two independent npm projects: a Re
 
 17. [x] Create `frontend/` as a separate React/Vite/TypeScript npm project with its own lockfile and scripts for development, typecheck, and build. **Check:** `npm ci` and `npm run build` succeed inside `frontend/`.
 18. [x] Add a simple responsive welcome page that identifies NoBrainQuiz and shows API connection status in text. **Check:** the page loads locally and remains readable on a narrow screen.
-19. [x] Configure the frontend API URL: local `/api` through a Vite proxy and a build-time `VITE_API_BASE_URL` for the deployed API. Add `frontend/.env.example`. **Check:** local and production URL behavior is documented without embedding a secret.
+19. [x] Configure the frontend API URL: explicit local development env and a build-time `VITE_API_BASE_URL` for the deployed API. Add frontend env examples. **Check:** local and production URL behavior is documented without embedding a secret.
 20. [x] Make the welcome page call `GET /api/health` using the selected HTTP client and show loading, success, and retryable error states. **Check:** it reports success with the local backend running and a useful error when the backend is stopped.
 21. [x] Configure backend CORS to accept the configured `WEB_ORIGIN` for browser calls from the deployed Website. **Check:** an allowed origin can call health, and an unrelated origin is not granted cross-origin access.
 22. [x] Document exact local start commands, ports, and environment setup in `README.md`. **Check:** a fresh checkout can run the welcome page and API with the documented commands.
