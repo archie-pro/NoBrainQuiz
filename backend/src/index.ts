@@ -1,6 +1,16 @@
+import cors from "cors";
 import express from "express";
 
 const app = express();
+const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:5173";
+
+app.use(
+  cors({
+    origin: (requestOrigin, callback) => {
+      callback(null, requestOrigin === undefined || requestOrigin === webOrigin);
+    },
+  }),
+);
 
 app.get("/api/health", (_request, response) => {
   response.status(200).json({ status: "ok" });

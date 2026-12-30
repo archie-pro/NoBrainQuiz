@@ -1,6 +1,6 @@
 # NoBrainQuiz — app specification
 
-Status: version 1 feature requirements for review. No application code or repository has been created.
+Status: version 1 feature requirements; implementation in progress.
 
 ## Purpose
 

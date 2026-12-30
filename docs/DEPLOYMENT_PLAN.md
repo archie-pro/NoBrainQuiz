@@ -52,7 +52,7 @@ GitHub `main` is protected: changes require pull requests (including for admins)
 2. Run the Vite dev server and Express API on separate ports. Use a Vite development proxy for /api or configure a local API base URL.
 3. Add GitHub Actions checks on pull requests and pushes to main: install, typecheck, lint, test, and build each project. Tests should verify the quiz API contract and at least the main quiz UI flow.
 4. Keep secrets in Railway service variables or local ignored .env files. Commit only .env.example files.
-5. Connect Railway to the GitHub repository after the application builds locally. Enable "Wait for CI" on both services so a failed workflow blocks deployment. The workflow must run on pushes to the deployment branch.
+5. The owner connected Railway to GitHub before app files existed. Inspect and reuse that connection after local builds and CI pass. Enable "Wait for CI" on both services so a failed workflow blocks deployment. The workflow must run on pushes to the deployment branch.
 
 Railway GitHub deploys and CI:
 - https://docs.railway.com/services
@@ -99,5 +99,5 @@ Railway setup references:
 - Prefer well-known, reliable tools and managed Git-based deployment with straightforward configuration. Railway was chosen deliberately over a more hands-on platform.
 - Either a US or European Railway region is acceptable. Choose based on Free-plan availability and the eventual audience; no fixed region is required for version 1.
 - The frontend and backend must deploy independently from the same GitHub monorepo. The backend may later call external HTTPS APIs, but version 1 does not require an external API.
-- A GitHub repository, Railway project, domain, and credentials have not been created or selected in this planning phase. The implementation thread should confirm the target GitHub account/repository before publishing code and should keep Railway secrets out of Git.
+- The public GitHub repository is `archie-pro/NoBrainQuiz`, and the owner connected Railway to it. Inspect the existing Railway project and services before configuring deployment; keep Railway secrets out of Git.
 - The initial quiz is intentionally small. Add a database, background worker, UI component library, or server-data cache only when a concrete feature needs one.

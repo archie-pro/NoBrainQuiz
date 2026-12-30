@@ -6,9 +6,9 @@ Repository: [archie-pro/NoBrainQuiz](https://github.com/archie-pro/NoBrainQuiz).
 
 Changes go through pull requests into protected `main`; squash is the only enabled merge method.
 
-The app is currently in setup. The backend has a health endpoint; the frontend and quiz flow are still planned.
+The app is currently in setup. The welcome page calls the backend health endpoint; the quiz flow is still planned.
 
-## Planned layout
+## Repository layout
 
 - `frontend/` — React, Vite, and TypeScript website
 - `backend/` — Express and TypeScript API, deployed with Docker
@@ -34,3 +34,17 @@ docker run --rm -p 3000:3000 -e PORT=3000 nobrainquiz-backend
 ```
 
 The same health URL should work. Stop the container with Ctrl+C. Docker builds the compiled JavaScript and installs production dependencies; it does not watch local edits. For a production build without Docker, run `npm run typecheck`, `npm run build`, then `npm start` in `backend/`.
+
+## Run the welcome page locally
+
+Keep the backend running on port 3000 in one terminal. In a second terminal:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`. The page calls `/api/health` through Vite's local proxy and shows whether the API is available. If the backend is stopped, the page shows a retry action.
+
+The local proxy uses `http://127.0.0.1:3000`. To build the static Website, run `npm run build` in `frontend/`; the output is `frontend/dist`. For Railway, set the Website's `VITE_API_BASE_URL` to the public HTTPS **origin** of the API before building, and set the API service's `WEB_ORIGIN` to the public HTTPS origin of the Website. Both values should omit a trailing slash. Vite embeds its variable in the public build; it is not a secret. The backend defaults `WEB_ORIGIN` to `http://localhost:5173` for local development. Example values are in each project's `.env.example`.
