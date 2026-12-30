@@ -39,9 +39,11 @@ The first release is one GitHub monorepo with two independent npm projects: a Re
 
 ## Checks and first public deployment
 
-23. [ ] Add focused backend and frontend checks for the health request and its visible status; add lint scripts only with rules the projects actually use. **Check:** all checks run locally.
+23. [ ] Add focused backend and frontend checks for the health request and its visible status. **Check:** all checks run locally.
+    - [ ] **23a.** Add a frontend ESLint configuration for TypeScript and React Hooks, with an `npm run lint` script. Enable rules that apply to this project and fix any reported issues. **Check:** `npm run lint` passes in `frontend/`.
 24. [ ] Add `.github/workflows/ci.yml` for pushes to `main` and pull requests: separate `npm ci`, typecheck, applicable lint/tests, and build in each project. Use the same Node major as local/Docker. **Check:** the workflow passes on GitHub.
 25. [ ] Push the scaffold and confirm that GitHub CI passes on `main`. **Check:** both independent projects have green checks before Railway source attachment.
+    - [ ] **25a.** Add `.github/dependabot.yml` with monthly npm update checks for both `/frontend` and `/backend`. **Check:** Dependabot recognizes both package directories and its update PRs run through the GitHub CI checks.
 26. [ ] Attach the repository's `main` branch to the API service. Set Root Directory to `/backend`, confirm Dockerfile detection, configure `/backend/**` watch path, and enable Wait for CI where available. **Check:** Railway builds the backend from its Dockerfile.
 27. [ ] Set backend variables needed for the initial deployment, including `WEB_ORIGIN` once the Website origin exists; create a stable private `QUIZ_SIGNING_SECRET` before quiz routes are deployed. **Check:** secrets are Railway variables and never appear in Git or frontend variables.
 28. [ ] Generate the API's public HTTPS domain. **Check:** `GET /api/health` succeeds on that domain after deploy.
