@@ -10,6 +10,8 @@ Railway Free currently includes one project with up to three services and $5 of 
 - https://docs.railway.com/pricing/free-plan
 - https://docs.railway.com/websites
 
+Verified against Railway documentation on 2026-12-30. A new account starts with a 30-day trial and a one-time $5 grant before continuing on Free; the trial's grant is separate from Free's recurring monthly $5. Railway's usage-limit UI now separates Compute Usage from Agent Usage. Configure the Compute hard limit for this app in the workspace Usage page.
+
 ## Stack decisions
 
 - Frontend: React, Vite, TypeScript, React Router (declarative/browser routing), CSS Modules, Axios.

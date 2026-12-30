@@ -15,9 +15,9 @@ The first release is one GitHub monorepo with two independent npm projects: a Re
 5. [x] Add a short `README.md` with the app purpose, planned layout, current setup status, and links to the planning documents. **Check:** instructions do not imply that an unbuilt app already runs.
 6. [x] Add `AGENTS.md` with concise repository working rules: read the spec and deployment plan, keep frontend/backend independent, preserve the API contract, keep secrets out of Git, and update this checklist as tasks finish. **Check:** guidance is useful to a new implementation thread.
 7. [x] Create `docs/` and move `APP_SPEC.md`, `DEPLOYMENT_PLAN.md`, and this `EXECUTION_PLAN.md` into it. Update relative links. **Check:** no copies remain at the root and all README/document links resolve.
-8. [ ] Commit and push the minimal repository content. **Check:** GitHub shows the README, `AGENTS.md`, `.gitignore`, and three files in `docs/` on `main`.
+8. [x] Commit and push the minimal repository content. **Check:** GitHub shows the README, `AGENTS.md`, `.gitignore`, and three files in `docs/` on `main`.
 9. [ ] Create or sign in to a Railway account and connect its GitHub integration to the chosen repository. **Check:** Railway can see that repository. Do not attach a service source until its build and CI are ready.
-10. [ ] Verify current Railway Free plan, Website, Dockerfile, monorepo, CI wait, and usage-limit settings against Railway's current docs/UI. **Check:** record any changed setting or cost assumption in `docs/DEPLOYMENT_PLAN.md` before configuring services.
+10. [x] Verify current Railway Free plan, Website, Dockerfile, monorepo, CI wait, and usage-limit settings against Railway's current docs/UI. **Check:** record any changed setting or cost assumption in `docs/DEPLOYMENT_PLAN.md` before configuring services.
 11. [ ] Create one Railway project and reserve two clearly named services, Website and API, if Railway permits empty services. **Check:** project and service names are recorded; no deployment is required yet.
 
 ## Minimal backend
