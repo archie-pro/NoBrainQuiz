@@ -16,17 +16,17 @@ The first release is one GitHub monorepo with two independent npm projects: a Re
 6. [x] Add `AGENTS.md` with concise repository working rules: read the spec and deployment plan, keep frontend/backend independent, preserve the API contract, keep secrets out of Git, and update this checklist as tasks finish. **Check:** guidance is useful to a new implementation thread.
 7. [x] Create `docs/` and move `APP_SPEC.md`, `DEPLOYMENT_PLAN.md`, and this `EXECUTION_PLAN.md` into it. Update relative links. **Check:** no copies remain at the root and all README/document links resolve.
 8. [x] Commit and push the minimal repository content. **Check:** GitHub shows the README, `AGENTS.md`, `.gitignore`, and three files in `docs/` on `main`.
-9. [ ] Create or sign in to a Railway account and connect its GitHub integration to the chosen repository. **Check:** Railway can see that repository. Do not attach a service source until its build and CI are ready.
+9. [x] Create or sign in to a Railway account and connect its GitHub integration to the chosen repository. **Check:** Railway can see that repository. The owner attached a source early; its empty build failed as expected, and the existing service should be reused.
 10. [x] Verify current Railway Free plan, Website, Dockerfile, monorepo, CI wait, and usage-limit settings against Railway's current docs/UI. **Check:** record any changed setting or cost assumption in `docs/DEPLOYMENT_PLAN.md` before configuring services.
-11. [ ] Create one Railway project and reserve two clearly named services, Website and API, if Railway permits empty services. **Check:** project and service names are recorded; no deployment is required yet.
+11. [ ] Inspect the Railway project already connected by the owner; create any missing Website and API services with clear names. **Check:** project and service names are recorded, and existing services are reused.
 
 ## Minimal backend
 
-12. [ ] Create `backend/package.json`, its lockfile, and TypeScript configuration as an independent npm project. Pin one supported Node LTS major for local use, Docker, and CI. **Check:** `npm ci` succeeds inside `backend/`.
-13. [ ] Add minimal Express entry point and npm scripts for development, typecheck, build, and production start. Bind to `0.0.0.0` and `process.env.PORT`. **Check:** the compiled server starts locally on a supplied port.
-14. [ ] Add `backend/Dockerfile` and `.dockerignore`; install from the lockfile, compile TypeScript, and run compiled JavaScript. **Check:** a local image builds and the container starts with a supplied `PORT`.
-15. [ ] Add `GET /api/health`, returning HTTP 200 and a small JSON body such as `{ "status": "ok" }`. **Check:** a local HTTP request receives that shape; the endpoint needs no signing secret.
-16. [ ] Add `backend/.env.example` for variables expected by later steps, without real credentials. **Check:** no secret appears in tracked files.
+12. [x] Create `backend/package.json`, its lockfile, and TypeScript configuration as an independent npm project. Pin one supported Node LTS major for local use, Docker, and CI. **Check:** `npm ci` succeeds inside `backend/`.
+13. [x] Add minimal Express entry point and npm scripts for development, typecheck, build, and production start. Bind to `0.0.0.0` and `process.env.PORT`. **Check:** the compiled server starts locally on a supplied port.
+14. [x] Add `backend/Dockerfile` and `.dockerignore`; install from the lockfile, compile TypeScript, and run compiled JavaScript. **Check:** a local image builds and the container starts with a supplied `PORT`.
+15. [x] Add `GET /api/health`, returning HTTP 200 and a small JSON body such as `{ "status": "ok" }`. **Check:** a local HTTP request receives that shape; the endpoint needs no signing secret.
+16. [x] Add `backend/.env.example` for variables expected by later steps, without real credentials. **Check:** no secret appears in tracked files.
 
 ## Minimal frontend and local connection
 
@@ -85,6 +85,8 @@ The first release is one GitHub monorepo with two independent npm projects: a Re
 ## Working notes
 
 - The GitHub repository is [archie-pro/NoBrainQuiz](https://github.com/archie-pro/NoBrainQuiz), public on `main`. Confirm the destination of other user-owned resources before creating or connecting them. Record non-secret identifiers in the README or deployment plan when known.
+- `main` requires a pull request, including for admins, with zero required approvals. Squash is the only enabled merge method. Work on feature branches and open a PR for each reviewable change.
+- The owner connected Railway to the GitHub repository before app files existed; its first build failed. Inspect and reuse that Railway project/service when deployment work resumes.
 - Railway account authorization comes early as requested. Source attachment and automatic deployments follow the first passing local build and CI so the initial Railway deployment has a runnable target.
 - Use separate `frontend/package-lock.json` and `backend/package-lock.json`; do not add a root application package or database for version 1.
 - `VITE_API_BASE_URL` is public build configuration. `QUIZ_SIGNING_SECRET` is a private backend variable that must stay stable across redeploys.

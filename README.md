@@ -4,7 +4,9 @@ NoBrainQuiz is a small public multiple-choice quiz app being built as a learning
 
 Repository: [archie-pro/NoBrainQuiz](https://github.com/archie-pro/NoBrainQuiz).
 
-The app is currently in setup. There is no runnable frontend or backend yet.
+Changes go through pull requests into protected `main`; squash is the only enabled merge method.
+
+The app is currently in setup. The backend has a health endpoint; the frontend and quiz flow are still planned.
 
 ## Planned layout
 
@@ -18,4 +20,17 @@ The app is currently in setup. There is no runnable frontend or backend yet.
 - [Deployment plan](docs/DEPLOYMENT_PLAN.md)
 - [Execution plan](docs/EXECUTION_PLAN.md)
 
-Start with the execution plan for the current tasks. Local run commands will be added when the projects exist.
+Start with the execution plan for the current tasks.
+
+## Run the backend locally
+
+Use Node.js 26 LTS. In `backend/`, run `npm ci` and `npm run dev`. This starts the TypeScript server with file watching, so edits restart it without rebuilding a container. The API listens on port 3000 by default; set `PORT` to a different port if needed. Open `http://localhost:3000/api/health` to see `{ "status": "ok" }`.
+
+To check the container Railway will build, run these commands from `backend/`:
+
+```sh
+docker build -t nobrainquiz-backend .
+docker run --rm -p 3000:3000 -e PORT=3000 nobrainquiz-backend
+```
+
+The same health URL should work. Stop the container with Ctrl+C. Docker builds the compiled JavaScript and installs production dependencies; it does not watch local edits. For a production build without Docker, run `npm run typecheck`, `npm run build`, then `npm start` in `backend/`.

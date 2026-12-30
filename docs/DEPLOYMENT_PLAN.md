@@ -1,6 +1,6 @@
 # NoBrainQuiz — deployment setup plan
 
-Status: planning only. Do not initialize a Git repository, create Railway services, or deploy until implementation begins.
+Status: implementation in progress. The public GitHub repository exists at https://github.com/archie-pro/NoBrainQuiz. The owner connected Railway to it; the first build failed before application files existed. Inspect the existing Railway project and service settings before creating or connecting more services.
 
 ## Goal and starting cost
 
@@ -46,6 +46,8 @@ The root will have no application package.json. Shared code can be introduced la
 
 ## Local development and CI
 
+GitHub `main` is protected: changes require pull requests (including for admins), with zero required approvals for this single-owner learning project. Squash is the only enabled merge method.
+
 1. Install frontend and backend dependencies separately with npm ci.
 2. Run the Vite dev server and Express API on separate ports. Use a Vite development proxy for /api or configure a local API base URL.
 3. Add GitHub Actions checks on pull requests and pushes to main: install, typecheck, lint, test, and build each project. Tests should verify the quiz API contract and at least the main quiz UI flow.
@@ -73,6 +75,9 @@ Railway setup references:
 - Monorepo root directories and watch paths: https://docs.railway.com/deployments/monorepo
 - Website creation from GitHub, output directory, and SPA fallback: https://docs.railway.com/websites
 - Dockerfile detection and custom path: https://docs.railway.com/builds/dockerfiles
+- Runtime port and host for Express: https://docs.railway.com/networking/troubleshooting/application-failed-to-respond
+- Docker start command behavior: https://docs.railway.com/deployments/start-command
+- Node multi-stage build pattern: https://docs.docker.com/build/building/multi-stage/
 - GitHub service source: https://docs.railway.com/services
 - Environment variables: https://docs.railway.com/variables
 - Public domains: https://docs.railway.com/networking/public-networking
@@ -81,6 +86,7 @@ Railway setup references:
 ## Deployment boundaries
 
 - Railway Website is static. Browser API calls must use the backend's public URL; Railway's private service hostname is not accessible from a visitor's browser.
+- The backend reads Railway's runtime `PORT` variable and binds to `0.0.0.0`; its `3000` fallback is for local runs. `EXPOSE 3000` in the Dockerfile documents that local default and does not replace the runtime `PORT` setting. Railway uses the Dockerfile's `CMD` unless a service start-command override is configured.
 - No persistent server memory is required for quiz sessions. The API validates signed quiz IDs; the browser keeps the user's answers locally for the results page. Keep the signing secret stable across backend redeploys.
 - On a new Railway account, check whether the trial has full or restricted outbound access. This app's initial hardcoded questions do not require external API calls.
 - Deployment settings and exact build commands should be verified against the final file layout during implementation.
