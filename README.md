@@ -24,6 +24,13 @@ Start with the execution plan for the current tasks.
 
 ## Run the backend locally
 
-Use Node.js 26 LTS. In `backend/`, run `npm ci` and `npm run dev`. The API listens on port 3000 by default; set `PORT` to a different port if needed. Open `http://localhost:3000/api/health` to see `{ "status": "ok" }`.
+Use Node.js 26 LTS. In `backend/`, run `npm ci` and `npm run dev`. This starts the TypeScript server with file watching, so edits restart it without rebuilding a container. The API listens on port 3000 by default; set `PORT` to a different port if needed. Open `http://localhost:3000/api/health` to see `{ "status": "ok" }`.
 
-For a production build, run `npm run typecheck`, `npm run build`, then `npm start` in `backend/`. A Dockerfile is also provided for Railway's API service.
+To check the container Railway will build, run these commands from `backend/`:
+
+```sh
+docker build -t nobrainquiz-backend .
+docker run --rm -p 3000:3000 -e PORT=3000 nobrainquiz-backend
+```
+
+The same health URL should work. Stop the container with Ctrl+C. Docker builds the compiled JavaScript and installs production dependencies; it does not watch local edits. For a production build without Docker, run `npm run typecheck`, `npm run build`, then `npm start` in `backend/`.
