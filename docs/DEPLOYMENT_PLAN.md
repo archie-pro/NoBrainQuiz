@@ -49,10 +49,10 @@ The root will have no application package.json. Shared code can be introduced la
 GitHub `main` is protected: changes require pull requests (including for admins), with zero required approvals for this single-owner learning project. Squash is the only enabled merge method.
 
 1. Install frontend and backend dependencies separately with npm ci.
-2. Run the Vite dev server and Express API on separate ports. Use a Vite development proxy for /api or configure a local API base URL.
+2. Run the Vite dev server and Express API on separate ports. Copy each project's `.env.development.example` to ignored `.env.development` files. The browser calls the API directly at the local URL, and the backend allows the local Website origin through CORS.
 3. Add GitHub Actions checks on pull requests and pushes to main: install, typecheck, lint, test, and build each project. Tests should verify the quiz API contract and at least the main quiz UI flow.
 4. Keep secrets in Railway service variables or local ignored .env files. Commit only .env.example files.
-5. Connect Railway to the GitHub repository after the application builds locally. Enable "Wait for CI" on both services so a failed workflow blocks deployment. The workflow must run on pushes to the deployment branch.
+5. The owner connected Railway to GitHub before app files existed. Inspect and reuse that connection after local builds and CI pass. Enable "Wait for CI" on both services so a failed workflow blocks deployment. The workflow must run on pushes to the deployment branch.
 
 Railway GitHub deploys and CI:
 - https://docs.railway.com/services
@@ -67,7 +67,9 @@ Railway GitHub deploys and CI:
 5. Set watch paths to /frontend/** for the Website and /backend/** for the API, so unrelated changes do not redeploy the other service. If a change to common CI or configuration later should trigger both, adjust the paths.
 6. Frontend: use Railway Website static mode or its detected mode. Build with npm run build; output directory is dist relative to /frontend. Do not configure a server start command. Railpack normally detects Vite SPA fallback; verify a refresh on a nested React Router URL. If needed, set Fallback file to index.html in Website Settings.
 7. Backend: put a file named Dockerfile at /backend/Dockerfile. Railway detects it and builds the image from source; no container registry is required. The Dockerfile should install locked dependencies, compile TypeScript, and start compiled JavaScript. Bind Express to 0.0.0.0 and Railway's PORT. Generate a public Railway domain for the API.
-8. Set frontend VITE_API_BASE_URL to the backend's public HTTPS URL before the frontend build. Vite embeds VITE_* values into the public bundle, so this URL is not a secret. Set backend WEB_ORIGIN to the Website's public origin for CORS. Set backend QUIZ_SIGNING_SECRET as a private service variable for stateless quiz IDs. If a custom domain is added later, update the origins and redeploy.
+8. Use Railway reference variables once both public domains exist: Website `VITE_API_BASE_URL=https://${{Backend.RAILWAY_PUBLIC_DOMAIN}}` and API `WEB_ORIGIN=https://${{Frontend.RAILWAY_PUBLIC_DOMAIN}}` (substitute actual service names). Railway supplies bare hostnames, so the `https://` prefix is required. The Website variable must resolve before its build because Vite embeds it in the public bundle; it is not a secret. The API requires `WEB_ORIGIN` at startup for CORS. Set backend QUIZ_SIGNING_SECRET as a private service variable before stateless quiz IDs are enabled. If a custom domain is added later, update the origins and redeploy.
+
+   Bootstrap the domains in this order if Railway cannot allocate both before the first deployment: set the API's `WEB_ORIGIN` explicitly to `https://bootstrap.invalid`, deploy the API, and generate its public domain. Build the Website with the API-domain reference and obtain the Website's public domain. Replace the API's temporary origin with the Website-domain reference and redeploy the API. Remove the temporary value before release.
 9. Set a Railway usage limit and inspect deployment logs and metrics during the first release. Keep pull-request preview environments off initially to avoid extra usage.
 10. Verify the public Website, direct navigation to a nested route, quiz creation, question fetch, answer validation, and results page. Verify a quiz still works after an API restart, as long as its signed ID has not expired.
 
@@ -99,5 +101,5 @@ Railway setup references:
 - Prefer well-known, reliable tools and managed Git-based deployment with straightforward configuration. Railway was chosen deliberately over a more hands-on platform.
 - Either a US or European Railway region is acceptable. Choose based on Free-plan availability and the eventual audience; no fixed region is required for version 1.
 - The frontend and backend must deploy independently from the same GitHub monorepo. The backend may later call external HTTPS APIs, but version 1 does not require an external API.
-- A GitHub repository, Railway project, domain, and credentials have not been created or selected in this planning phase. The implementation thread should confirm the target GitHub account/repository before publishing code and should keep Railway secrets out of Git.
+- The public GitHub repository is `archie-pro/NoBrainQuiz`, and the owner connected Railway to it. Inspect the existing Railway project and services before configuring deployment; keep Railway secrets out of Git.
 - The initial quiz is intentionally small. Add a database, background worker, UI component library, or server-data cache only when a concrete feature needs one.
